@@ -672,6 +672,14 @@ def outputNameProblem(names):
             return "UserDefName: {0} is used twice, an output component connected to several airnodes needs one name per airnode".format(name)
         seen.add(name.upper())
     return None
+def idealSetpointOffset(heating, cooling, ctrl_ht, ctrl_cl):
+    """Offset [K] that Tair_set_cl and Tair_set_ht of the deck move the setpoints inwards: 0.2, or half the distance between them
+    when a zone has ideal heating and cooling less than 0.4 K apart. With a fixed 0.2 the effective heating setpoint would be above
+    the cooling setpoint; Type 56 then switches between full heating and full cooling, TSTAR jumps, and a Type 395 wall coupled to
+    the star node does not converge. Without one of the two systems its setpoint is only a default, so the offset stays 0.2."""
+    if not heating or not cooling:
+        return '0.2'
+    return 'MIN(0.2,MAX(0,(Tset_cl_red_{0}-Tset_ht_red_{1})/2))'.format(ctrl_cl, ctrl_ht)
 def infiltrationAch(infiltration, airnode):
     """The air change of the input ACH of an infiltration, or of its flow per person when that is more."""
     perperson = getattr(infiltration, 'Vflowppers', 0)
@@ -4391,6 +4399,7 @@ def getzonevariables(zone_item):
             variables['tctrl_clbui'] = zone_item.Airnode.Cooling.Space
             variables['yx_top_cl']             = 1
             variables['ctrl_clbui'] = variables['aname']
+    variables['setpoint_offset'] = idealSetpointOffset(zone_item.Airnode.Heating, zone_item.Airnode.Cooling, variables['ctrl_htbui'], variables['ctrl_clbui'])
     #illuminance
     if UseDaylightSim == 0:
         pass

@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "generated": "2026-11-05T14:22:04Z",
+  "generated": "2026-12-28T13:18:10Z",
   "updater": {
     "path": "components/Lizard_Updater.py",
     "version": 7,
@@ -72,8 +72,8 @@
       "size": 5240
     },
     "components/Lizard_DCK_Template.py": {
-      "sha256": "a0d270a43490b45e00c17a9f033a78500580579c634c4163995ef2e20ee7ce9d",
-      "size": 70059
+      "sha256": "6100420c8694c6d523cbdeb1122cc521efb939ec3721d535e33aa4d922924302",
+      "size": 70111
     },
     "components/Lizard_DHW.py": {
       "sha256": "aa44fb20c208ffb74025db98bf3a22265f4f5f3cbe696c314aff92ec499d08ed",
@@ -228,8 +228,8 @@
       "size": 2677
     },
     "components/Lizard_System.py": {
-      "sha256": "517d01d2ca41942303e0124c4e662b210aa8a3d8f30acee1bcc670e929e11db0",
-      "size": 391057
+      "sha256": "5d110d5a1cdac6ce17825076eb70836821d4d1a2149715cdda1e2a863372e639",
+      "size": 391944
     },
     "components/Lizard_Thermal_Airnode.py": {
       "sha256": "7d7ce473fd939b374ca44f215de8607b83f773f6d3afd58b35b89a3f3d8c2aac",

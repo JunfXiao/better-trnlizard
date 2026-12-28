@@ -57,6 +57,7 @@ Each entry has an ID, what it did before and does now, and the smallest change t
 | [RES-08](results.md#res-08) | `Schedule` of `Lizard_Stack_Ventilation_2` takes effect | no | yes | `bcd1ab1` |
 | [RES-09](results.md#res-09) | Weekly schedules follow the real weekdays of the simulation year | no | yes | `9333e99` |
 | [RES-10](results.md#res-10) | Latitude and longitude of a TMY3 file are no longer swapped, the longitude is west positive | no | yes | `5a086f7` |
+| [RES-11](results.md#res-11) | Ideal heating and cooling setpoints less than 0.4 K apart no longer cross | no | yes | not committed yet |
 
 ## Adding an entry
 

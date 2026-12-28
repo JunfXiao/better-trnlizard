@@ -96,3 +96,16 @@ as in `Lizard_DCK_Template`. Without them, a further gain stops the TRNSYS run a
 - **Existing definitions:** nothing has to change. Other weather formats are not touched.
 - **Results:** Radiance and daylight calculations that use the site location can change with a TMY3 file. The solar position of Type 15 comes from the
   weather file, so it should not change. This comes from the code; no fixed model has been run through TRNBuild yet.
+
+<a id="res-11"></a>
+## RES-11: Ideal heating and cooling setpoints close together
+
+Only zones with ideal heating and ideal cooling whose setpoints are less than 0.4 K apart, for example a room held at a measured temperature.
+
+- **Before:** the deck always moved both setpoints 0.2 K inwards, so the heating setpoint ended up above the cooling setpoint. Type 56 held the
+  room at the heating setpoint and could switch between heating and cooling. With a Type 395 wall on the star node ([RES-02](#res-02)), units 56
+  and 200 then did not converge in some time steps (TRNSYS message 441).
+- **Now:** the setpoints move inwards by at most half the distance between them, so they meet in the middle.
+- **Results:** a room with `T + 0.15` and `T - 0.15` is now held at `T`, before at `T + 0.05`.
+- **Existing definitions:** nothing has to change. Press Reload on the DCK template component: an old template keeps the fixed 0.2 K. Without an
+  update, setpoints at least 0.4 K apart avoid the problem.
